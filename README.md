@@ -12,6 +12,9 @@
 
 <!-- Quick Connect Badges -->
 <p align="center">
+  <a href="https://angelmendiratta.github.io/portfolio/">
+    <img src="https://img.shields.io/badge/Portfolio-0ea5e9?style=for-the-badge&logo=githubpages&logoColor=white" alt="Portfolio" />
+  </a>
   <a href="https://linkedin.com/in/m-angel">
     <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
   </a>
@@ -33,7 +36,7 @@ angel = {
     "role": "AI Software Developer Intern @ Cloud Ladder Consulting",
     "education": "B.Tech Computer Science (2025–2029) @ IPS Academy",
     "currently_building": [
-        "Fused GPU kernels in Triton & PyTorch (Softmax, Tiled FP16 MatMul, LayerNorm fwd/bwd)",
+        "Fused GPU kernels in Triton & PyTorch (MatMul, LayerNorm, RMSNorm, Fused Cross-Entropy)",
         "Serverless conversational AI systems on AWS (Lex V2, Lambda, API Gateway, Bedrock)",
     ],
     "interests": ["ML Systems & GPU Performance", "Generative AI", "Open Source", "Civic Tech"],
@@ -47,7 +50,7 @@ angel = {
 
 | Project | What It Does | Stack |
 | :--- | :--- | :--- |
-| **[`triton-gpu-programming-`](https://github.com/Angelmendiratta/triton-gpu-programming-)** | Custom GPU kernel suite built from scratch in Triton with PyTorch autograd integration, T4 PTX analysis, and GB/s benchmarks | `Triton` `PyTorch` `CUDA` `Python` |
+| **[`triton-gpu-programming-`](https://github.com/Angelmendiratta/triton-gpu-programming-)** | 7 custom GPU kernels built from scratch in Triton with PyTorch autograd integration, T4 PTX analysis, VRAM profiling, and GB/s benchmarks | `Triton` `PyTorch` `CUDA` `Python` |
 | **[`aws-dynamic-chatbot`](https://github.com/Angelmendiratta/aws-dynamic-chatbot)** | Cloud-native consultation chatbot supporting dynamic form generation, appointment booking, dual assistants, and session state | `AWS Lambda` `Amazon Lex` `API Gateway` `Python` |
 | **[`nyayai`](https://github.com/Angelmendiratta/nyayai)** | AI-powered bias auditor for Indian government schemes — detects caste, gender, and regional bias in CSV datasets | `Gemini AI` `JavaScript` `Responsible AI` |
 | **Open Source (OWASP)** | Contributions and issue triage across `OWASP/CheatSheetSeries` (AWS serverless secrets in Python) and `OWASP/Nettacker` | `Python` `Security` `AWS` `Open Source` |
@@ -60,13 +63,15 @@ angel = {
   <summary><b>⚡ Triton GPU Kernel Suite Progress (Click to inspect kernels)</b></summary>
   <br />
 
-  | Kernel | Key Concepts Covered | Status |
+  | Kernel | Key Concepts & Tesla T4 (`sm_75`) Highlights | Status |
   | :--- | :--- | :--- |
   | **01. Vector Addition** | 1D grid launches, pointer arithmetic, boundary masking | Done |
   | **02. Fused Softmax** | Row-wise SRAM fusion, numerical stability, GB/s memory bandwidth | Done |
-  | **03. Tiled FP16 MatMul** | 2D tiling, L2 cache swizzling, Tesla T4 (`sm_75`) PTX inspection | Done |
+  | **03. Tiled FP16 MatMul** | 2D tiling, `@triton.autotune`, Tesla T4 (`sm_75`) PTX inspection (`fma.rn.f32` fallback) | Done |
   | **04. Seeded Dropout** | Low-memory stateless Philox RNG without storing boolean masks | Done |
   | **05. Fused LayerNorm (Fwd + Bwd)** | `fp32` internal accumulation, spin-locked partial `dw`/`db` reductions, `torch.autograd.Function` | Done |
+  | **06. Fused RMSNorm (Fwd + Bwd)** | Single-reduction LLM norm (no mean/bias); cut `fp32` register pressure to hit **242.1 GB/s (2.39×)** peak bwd & **158.3 GB/s (1.56×)** at `N=8192` | Done |
+  | **07. Fused Cross-Entropy (Fwd + Bwd)** | Chunked online Log-Sum-Exp, in-place `p - y` gradients, `ignore_index=-100`; **50% lower peak VRAM** (`2,008 → 1,004 MB` at `V=128k`) & **1.08× faster** at `V=131k` | Done |
 
 </details>
 
@@ -78,7 +83,7 @@ angel = {
     <img src="https://skillicons.dev/icons?i=py,pytorch,aws,react,js,nodejs,express,git,github,vscode,linux,postgres" alt="Core Tech Stack" />
   </p>
 
-  - **GPU & ML Systems:** OpenAI Triton, PyTorch (`autograd`), CUDA fundamentals, PTX inspection, FP16/FP32 mixed precision
+  - **GPU & ML Systems:** OpenAI Triton, PyTorch (`autograd`), CUDA fundamentals, PTX inspection, FP16/FP32 mixed precision, VRAM & GB/s profiling
   - **AI & Cloud (AWS):** Amazon Lex V2, AWS Lambda, API Gateway, DynamoDB, AWS Bedrock, CloudWatch, IAM, Gemini API
   - **Web & Backend:** Python, JavaScript, React, Node.js, Express.js, REST APIs, SQL
   - **Data & Tooling:** Git, GitHub, Postman, Power BI, Tableau, BeautifulSoup
